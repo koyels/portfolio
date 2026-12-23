@@ -5,12 +5,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-  <!-- Dynamic SEO & Link Preview Tags -->
-  <title>{{ page.title | default: site.title | escape }}</title>
-  <meta name="description" content="{{ page.description | default: site.description | escape }}" />
-  <meta property="og:title" content="{{ page.title | default: site.title | escape }}" />
-  <meta property="og:description" content="{{ page.description | default: site.description | escape }}" />
-  <meta property="og:type" content="{% if page.layout == 'case_study' %}article{% else %}website{% endif %}" />
+<!-- Replaces manual <title>, description, and Open Graph tags -->
+  {% seo %}
 
   <!-- Tailwind CSS via CDN (No local build required) -->
   <script src="https://cdn.tailwindcss.com"></script>
