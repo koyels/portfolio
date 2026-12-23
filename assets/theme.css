@@ -1,93 +1,81 @@
-/* Portfolio Theme: Architectural Cobalt (koyels.github.io/portfolio/) */
+/* =========================================================
+   1. PORTFOLIO THEME: ARCHITECTURAL COBALT
+   (Single source of truth for Light + Dark modes)
+   ========================================================= */
 :root {
   --font-heading: 'Lora', Georgia, Cambria, serif;
   --font-body: 'Inter', system-ui, sans-serif;
   --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+
   --bg-canvas: #F4F7FB;
   --bg-surface: #FFFFFF;
+  --surface-muted: #E8EEF6;
   --border: #DCE3EE;
+
   --text-primary: #0B132B;
   --text-secondary: #334155;
   --text-muted: #5C6B82;
+
   --accent: #1E40AF;
   --accent-hover: #1E3A8A;
   --accent-soft: #EFF6FF;
+  --accent-soft-border: #BFDBFE;
   --accent-soft-text: #1E40AF;
   --accent-cta-text: #FFFFFF;
   --secondary-accent: #0E7490;
+
   --danger-bg: #FFF1F2;
   --danger-border: #FECDD3;
   --danger-text: #BE123C;
+
   --positive-bg: #ECFEFF;
   --positive-border: #A5F3FC;
   --positive-text: #0E7490;
+
   --banner-bg: #0B132B;
+  --banner-hover: #1E293B;
   --banner-text: #F8FAFC;
+  --banner-accent: #93C5FD;
 }
 
-[data-theme="dark"] {
+html[data-theme="dark"] {
   --bg-canvas: #070D1B;
   --bg-surface: #0F172A;
+  --surface-muted: #1E293B;
   --border: #1E293B;
+
   --text-primary: #F8FAFC;
   --text-secondary: #CBD5E1;
   --text-muted: #94A3B8;
+
   --accent: #60A5FA;
   --accent-hover: #93C5FD;
   --accent-soft: #172554;
+  --accent-soft-border: #1E40AF;
   --accent-soft-text: #BFDBFE;
   --accent-cta-text: #0B132B;
   --secondary-accent: #22D3EE;
+
   --danger-bg: #3B0F1A;
   --danger-border: #881337;
   --danger-text: #FDA4AF;
+
   --positive-bg: #083344;
   --positive-border: #155E75;
   --positive-text: #67E8F9;
-  --banner-bg: #172554;
-  --banner-text: #F8FAFC;
-}
-:root {
-  --bg: #f8fafc;
-  --surface: #ffffff;
-  --surface-muted: #f1f5f9;
-  --text: #0f172a;
-  --text-muted: #475569;
-  --border: #e2e8f0;
-  --accent: #059669;        /* Primary buttons & KPI numbers */
-  --accent-hover: #047857;  /* Hover state on primary buttons */
-  --accent-soft: #ecfdf5;   /* Pill & featured panel tint */
-  --accent-text: #047857;   /* Text on soft accent pills */
-  --accent-border: #10b981; /* Featured card border */
-  --ink-panel: #0f172a;     /* Dark CTA box & secondary buttons */
-  --font-heading: "Plus Jakarta Sans", system-ui, sans-serif;
-  --font-body: "Inter", system-ui, sans-serif;
-}
 
-/* Optional: Dark mode overrides from the studio */
-html[data-theme="dark"] {
-  --bg: #0b1120;
-  --surface: #111827;
-  --surface-muted: #1e293b;
-  --text: #f8fafc;
-  --text-muted: #94a3b8;
-  --border: #1e293b;
-  --accent: #10b981;
-  --accent-hover: #34d399;
-  --accent-soft: rgba(16, 185, 129, 0.14);
-  --accent-text: #6ee7b7;
-  --accent-border: #10b981;
-  --ink-panel: #1e293b;
+  --banner-bg: #172554;
+  --banner-hover: #1E3A8A;
+  --banner-text: #F8FAFC;
+  --banner-accent: #67E8F9;
 }
 
 /* =========================================================
    2. AUTOMATIC BRIDGE TO YOUR EXISTING TAILWIND CLASSES
-   (Uses "html body" specificity so it overrides Tailwind CDN
-    without needing !important or editing every HTML file.)
    ========================================================= */
 html body {
-  background-color: var(--bg);
-  color: var(--text);
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
   font-family: var(--font-body);
 }
 
@@ -97,12 +85,18 @@ html body h3 {
   font-family: var(--font-heading);
 }
 
+html body code,
+html body pre {
+  font-family: var(--font-mono);
+}
+
 /* Surfaces & Borders */
-html body .bg-slate-50 { background-color: var(--bg); }
+html body .bg-slate-50 { background-color: var(--bg-canvas); }
 html body .bg-white,
 html body .bg-white\/90,
-html body .bg-white\/70 { background-color: var(--surface); }
-html body .bg-slate-100 { background-color: var(--surface-muted); }
+html body .bg-white\/70 { background-color: var(--bg-surface); }
+html body .bg-slate-100,
+html body .hover\:bg-slate-100:hover { background-color: var(--surface-muted); }
 html body .border-slate-200,
 html body .border-slate-300,
 html body .border-slate-100 { border-color: var(--border); }
@@ -110,43 +104,81 @@ html body .border-slate-100 { border-color: var(--border); }
 /* Text Hierarchy */
 html body .text-slate-900,
 html body .text-slate-800,
-html body .text-slate-700 { color: var(--text); }
-html body .text-slate-600,
+html body .hover\:text-slate-900:hover { color: var(--text-primary); }
+html body .text-slate-700,
+html body .text-slate-600 { color: var(--text-secondary); }
 html body .text-slate-500,
 html body .text-slate-400 { color: var(--text-muted); }
 
-/* Accent Colors (replaces Emerald with your chosen theme) */
+/* Primary Accent (Replaces Emerald & Indigo with Architectural Cobalt) */
 html body .bg-emerald-600,
-html body .bg-emerald-500 { background-color: var(--accent); }
+html body .bg-emerald-500 {
+  background-color: var(--accent);
+  color: var(--accent-cta-text);
+}
 html body .hover\:bg-emerald-700:hover,
 html body .hover\:bg-emerald-400:hover { background-color: var(--accent-hover); }
-html body .bg-emerald-50 { background-color: var(--accent-soft); }
+
+html body .bg-emerald-50,
+html body .bg-indigo-50 { background-color: var(--accent-soft); }
+
 html body .text-emerald-600,
 html body .text-emerald-700,
-html body .text-emerald-400 { color: var(--accent-text); }
-html body .border-emerald-500 { border-color: var(--accent-border); }
-html body .border-emerald-200 { border-color: var(--accent-border); }
+html body .text-emerald-800,
+html body .text-indigo-600,
+html body .hover\:text-emerald-700:hover,
+html body .hover\:text-emerald-800:hover,
+html body .group:hover .group-hover\:text-emerald-700 { color: var(--accent-soft-text); }
 
-/* Dark CTA banner & dark buttons (keeps white text readable in dark mode) */
-html body .bg-slate-900 { background-color: var(--ink-panel); }
+html body .border-emerald-500 { border-color: var(--accent); }
+html body .border-emerald-200 { border-color: var(--accent-soft-border); }
 
-/* Dark-mode adjustment for the CRM "Before" panel */
-html[data-theme="dark"] body .bg-rose-50 {
-  background-color: rgba(244, 63, 94, 0.12);
+/* Dark CTA Banner, Initials Badge & Dark Buttons */
+html body .bg-slate-900 {
+  background-color: var(--banner-bg);
+  color: var(--banner-text);
 }
-html[data-theme="dark"] body .border-rose-200 {
-  border-color: rgba(244, 63, 94, 0.35);
-}
+html body .hover\:bg-slate-700:hover { background-color: var(--banner-hover); }
+html body .bg-slate-900 .text-emerald-400 { color: var(--banner-accent); }
+html body .bg-slate-900 .text-slate-300 { color: #CBD5E1; }
 
-/* Always force clean white-background styling when printing to PDF */
+/* Semantic Panels on CRM Tear-Down (Before = Danger, After = Positive) */
+html body #panel-before,
+html body .bg-rose-50 { background-color: var(--danger-bg); }
+html body #panel-before.border-rose-200,
+html body #panel-before .border-rose-200,
+html body .border-rose-200 { border-color: var(--danger-border); }
+html body #panel-before .text-rose-700,
+html body #panel-before .text-rose-400 { color: var(--danger-text); }
+
+html body #panel-after {
+  background-color: var(--positive-bg);
+  border-color: var(--positive-border);
+}
+html body #panel-after .border-emerald-200 { border-color: var(--positive-border); }
+html body #panel-after .text-emerald-700,
+html body #panel-after .text-emerald-600 { color: var(--positive-text); }
+
+/* Clean White PDF Export Regardless of Active Theme */
 @media print {
   html,
   html[data-theme="dark"] {
-    --bg: #ffffff;
-    --surface: #ffffff;
-    --surface-muted: #f1f5f9;
-    --text: #0f172a;
+    --bg-canvas: #FFFFFF;
+    --bg-surface: #FFFFFF;
+    --surface-muted: #F1F5F9;
+    --border: #CBD5E1;
+    --text-primary: #0B132B;
+    --text-secondary: #334155;
     --text-muted: #475569;
-    --border: #cbd5e1;
+    --accent: #1E40AF;
+    --accent-soft: #EFF6FF;
+    --accent-soft-border: #BFDBFE;
+    --accent-soft-text: #1E40AF;
+    --danger-bg: #FFF1F2;
+    --danger-border: #FECDD3;
+    --danger-text: #BE123C;
+    --positive-bg: #ECFEFF;
+    --positive-border: #A5F3FC;
+    --positive-text: #0E7490;
   }
 }
