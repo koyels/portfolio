@@ -1,7 +1,7 @@
 title: Koyel Sarkar | Product Leadership Portfolio
 description: Product Management portfolio featuring NDA-safe case studies on CRM transformation, applied AI governance, ecosystem APIs, and B2B SaaS growth.
-baseurl: "" # Change to "/repo-name" if NOT using username.github.io
-url: ""     # Optional: "https://yourusername.github.io"
+baseurl: "/portfolio" # Change to "/repo-name" if NOT using username.github.io
+url: "https://koyels.github.io"     # Optional: "https://yourusername.github.io"
 
 author:
   name: Koyel Sarkar
