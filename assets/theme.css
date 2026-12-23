@@ -73,6 +73,11 @@ html[data-theme="dark"] {
 /* =========================================================
    2. AUTOMATIC BRIDGE TO YOUR EXISTING TAILWIND CLASSES
    ========================================================= */
+html {
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+}
+
 html body {
   background-color: var(--bg-canvas);
   color: var(--text-primary);
@@ -90,7 +95,8 @@ html body pre {
   font-family: var(--font-mono);
 }
 
-/* Surfaces & Borders */
+/* Surfaces & Borders — no space in body.bg-slate-50 overrides <body> directly */
+html body.bg-slate-50,
 html body .bg-slate-50 { background-color: var(--bg-canvas); }
 html body .bg-white,
 html body .bg-white\/90,
@@ -101,7 +107,8 @@ html body .border-slate-200,
 html body .border-slate-300,
 html body .border-slate-100 { border-color: var(--border); }
 
-/* Text Hierarchy */
+/* Text Hierarchy — no space in body.text-slate-900 overrides <body> directly */
+html body.text-slate-900,
 html body .text-slate-900,
 html body .text-slate-800,
 html body .hover\:text-slate-900:hover { color: var(--text-primary); }
