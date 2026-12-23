@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  
+  <!-- SEO & Link Preview Tags (LinkedIn / Google) -->
+  <title>CRM Transformation & Churn-Reduction Tear-Down | Koyel Sarkar</title>
+  <meta name="description" content="Case study on achieving a 90% churn reduction and 110% faster ticket cycle times through standardized onboarding, automated intake, and intelligent routing." />
+  <meta property="og:title" content="CRM Transformation & Churn-Reduction Tear-Down" />
+  <meta property="og:description" content="90% churn reduction & 110% faster cycle times: architecture, rollout, and trade-offs." />
+  <meta property="og:type" content="article" />
+
+  <!-- Tailwind CSS via CDN (No install needed) -->
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-slate-50 text-slate-900 font-sans antialiased">
+
+  <!-- Main Container (Centered & Mobile-Friendly) -->
+  <main class="max-w-4xl mx-auto px-6 py-12 space-y-12">
+<main class="max-w-4xl mx-auto px-6 py-12 space-y-12">
+
+    <!-- 1. HERO & KPI BANNER -->
+    <header class="space-y-6">
+      <div class="space-y-3">
+        <p class="text-xs font-semibold uppercase tracking-widest text-emerald-700">
+          Product Operations &amp; SaaS Case Study
+        </p>
+        <h1 class="text-3xl md:text-4xl font-bold tracking-tight text-slate-900">
+          CRM Transformation &amp; Churn-Reduction Tear-Down
+        </h1>
+        <p class="text-lg text-slate-600 leading-relaxed">
+          Re-architecting reactive support queues and fragmented spreadsheets into an automated, SLA-driven retention engine across multi-location B2B partner networks.
+        </p>
+      </div>
+
+      <!-- 3-Column KPI Grid (stacks on mobile, 3 columns on desktop) -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <div class="bg-white border border-slate-200 rounded-xl p-5 shadow-sm">
+          <p class="text-3xl font-bold text-emerald-600">90%</p>
+          <p class="text-sm font-semibold text-slate-900 mt-1">Churn Reduction</p>
+          <p class="text-xs text-slate-500 mt-1">Driven by proactive health alerts and structured account follow-ups.</p>
+        </div>
+        <div class="bg-white border border-slate-200 rounded-xl p-5 shadow-sm">
+          <p class="text-3xl font-bold text-emerald-600">110%</p>
+          <p class="text-sm font-semibold text-slate-900 mt-1">Faster Cycle Times</p>
+          <p class="text-xs text-slate-500 mt-1">Automated ticket intake, triage, and intelligent owner routing.</p>
+        </div>
+        <div class="bg-white border border-slate-200 rounded-xl p-5 shadow-sm">
+          <p class="text-3xl font-bold text-emerald-600">100%</p>
+          <p class="text-sm font-semibold text-slate-900 mt-1">Standardized Onboarding</p>
+          <p class="text-xs text-slate-500 mt-1">Repeatable checklists, role handoffs, and milestone tracking.</p>
+        </div>
+      </div>
+    </header>
+
+    <!-- 2. THE "BEFORE" STATE -->
+    <section class="bg-white border border-slate-200 rounded-xl p-6 md:p-8 shadow-sm space-y-4">
+      <h2 class="text-2xl font-bold text-slate-900">The &ldquo;Before&rdquo; State: Operational Bottlenecks</h2>
+      <p class="text-slate-600">
+        Prior to transformation, customer retention relied on heroics rather than repeatable systems. Four failure modes slowed resolution and created silent churn risk:
+      </p>
+      <ul class="space-y-3 text-slate-700 list-disc pl-5">
+        <li>
+          <strong>Manual intake &amp; copy-paste triage:</strong> Inbound requests arrived across emails, phone calls, and ad-hoc spreadsheets with no standardized fields or priority tags.
+        </li>
+        <li>
+          <strong>Lost emails &amp; blurred ownership:</strong> Shared inboxes led to duplicate replies, dropped threads, and escalations stalling between support and account teams.
+        </li>
+        <li>
+          <strong>No account-health alerts:</strong> Risk signals (drop in usage, repeated escalations, overdue onboarding steps) only surfaced when a partner threatened to cancel.
+        </li>
+        <li>
+          <strong>Inconsistent onboarding handoffs:</strong> Every new location experienced a slightly different setup checklist, delaying time-to-value and straining frontline staff.
+        </li>
+      </ul>
+    </section>
+
+    <!-- 3. INTERACTIVE BEFORE / AFTER TOGGLE -->
+    <section class="space-y-5">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+        <h2 class="text-2xl font-bold text-slate-900">Workflow Architecture: Before vs. After</h2>
+        <div class="inline-flex gap-2" role="group" aria-label="Toggle workflow state">
+          <button
+            id="btn-before"
+            type="button"
+            onclick="toggleFlow('before')"
+            class="px-4 py-2 text-sm font-medium rounded-lg bg-slate-900 text-white transition"
+          >
+            Before Transformation
+          </button>
+          <button
+            id="btn-after"
+            type="button"
+            onclick="toggleFlow('after')"
+            class="px-4 py-2 text-sm font-medium rounded-lg bg-white text-slate-700 border border-slate-300 transition"
+          >
+            After Transformation
+          </button>
+        </div>
+      </div>
+
+      <!-- BEFORE PANEL (Shown by default) -->
+      <div id="panel-before" class="bg-rose-50 border border-rose-200 rounded-xl p-6 space-y-5">
+        <!-- Diagram (Built with HTML/Tailwind; swap with <img src="assets/workflow-before.svg"> later if desired) -->
+        <div class="flex flex-col md:flex-row items-center justify-between gap-3 text-center text-sm">
+          <div class="w-full md:flex-1 bg-white border border-rose-200 rounded-lg p-3 shadow-sm">
+            <p class="font-semibold text-slate-900">1. Ad-Hoc Intake</p>
+            <p class="text-xs text-slate-500 mt-1">Emails, calls &amp; spreadsheets</p>
+          </div>
+          <span class="text-rose-400 font-bold"><span class="hidden md:inline">&rarr;</span><span class="md:hidden">&darr;</span></span>
+          <div class="w-full md:flex-1 bg-white border border-rose-200 rounded-lg p-3 shadow-sm">
+            <p class="font-semibold text-slate-900">2. Manual Re-Entry</p>
+            <p class="text-xs text-slate-500 mt-1">Unstructured notes &amp; delays</p>
+          </div>
+          <span class="text-rose-400 font-bold"><span class="hidden md:inline">&rarr;</span><span class="md:hidden">&darr;</span></span>
+          <div class="w-full md:flex-1 bg-white border border-rose-200 rounded-lg p-3 shadow-sm">
+            <p class="font-semibold text-slate-900">3. Unassigned Queue</p>
+            <p class="text-xs text-slate-500 mt-1">No SLA or owner visibility</p>
+          </div>
+          <span class="text-rose-400 font-bold"><span class="hidden md:inline">&rarr;</span><span class="md:hidden">&darr;</span></span>
+          <div class="w-full md:flex-1 bg-white border border-rose-200 rounded-lg p-3 shadow-sm">
+            <p class="font-semibold text-rose-700">4. Reactive Fire-Fighting</p>
+            <p class="text-xs text-slate-500 mt-1">Churn discovered at renewal</p>
+          </div>
+        </div>
+
+        <ul class="space-y-2 text-sm text-slate-700 list-disc pl-5">
+          <li><strong>Zero single source of truth:</strong> Account history lived across personal inboxes rather than the CRM record.</li>
+          <li><strong>Blind escalations:</strong> Leadership lacked queue-age tracking or backlog bottleneck reporting.</li>
+          <li><strong>High rework:</strong> Missing intake details forced repeated back-and-forth emails before work could begin.</li>
+        </ul>
+      </div>
+
+      <!-- AFTER PANEL (Hidden until button clicked) -->
+      <div id="panel-after" class="hidden bg-emerald-50 border border-emerald-200 rounded-xl p-6 space-y-5">
+        <!-- Diagram (Built with HTML/Tailwind; swap with <img src="assets/workflow-after.svg"> later if desired) -->
+        <div class="flex flex-col md:flex-row items-center justify-between gap-3 text-center text-sm">
+          <div class="w-full md:flex-1 bg-white border border-emerald-200 rounded-lg p-3 shadow-sm">
+            <p class="font-semibold text-slate-900">1. Structured Intake</p>
+            <p class="text-xs text-slate-500 mt-1">Required fields &amp; auto-validation</p>
+          </div>
+          <span class="text-emerald-600 font-bold"><span class="hidden md:inline">&rarr;</span><span class="md:hidden">&darr;</span></span>
+          <div class="w-full md:flex-1 bg-white border border-emerald-200 rounded-lg p-3 shadow-sm">
+            <p class="font-semibold text-slate-900">2. Intelligent Routing</p>
+            <p class="text-xs text-slate-500 mt-1">Rules by tier, topic &amp; region</p>
+          </div>
+          <span class="text-emerald-600 font-bold"><span class="hidden md:inline">&rarr;</span><span class="md:hidden">&darr;</span></span>
+          <div class="w-full md:flex-1 bg-white border border-emerald-200 rounded-lg p-3 shadow-sm">
+            <p class="font-semibold text-slate-900">3. SLA Guardrails</p>
+            <p class="text-xs text-slate-500 mt-1">Auto-escalation before breach</p>
+          </div>
+          <span class="text-emerald-600 font-bold"><span class="hidden md:inline">&rarr;</span><span class="md:hidden">&darr;</span></span>
+          <div class="w-full md:flex-1 bg-white border border-emerald-200 rounded-lg p-3 shadow-sm">
+            <p class="font-semibold text-emerald-700">4. Live Health View</p>
+            <p class="text-xs text-slate-500 mt-1">Early churn alerts &amp; coaching</p>
+          </div>
+        </div>
+
+        <ul class="space-y-2 text-sm text-slate-700 list-disc pl-5">
+          <li><strong>Unified intake &amp; onboarding playbooks:</strong> Every location launched with identical milestones and automated status notifications.</li>
+          <li><strong>Fast, accountable routing:</strong> Tickets flowed directly to the right specialist queue with clear response-time timers.</li>
+          <li><strong>Proactive retention triggers:</strong> Live dashboards flagged at-risk accounts weeks ahead of renewal or cancellation.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 4. PHASED ROLLOUT & CHANGE MANAGEMENT -->
+    <section class="space-y-5">
+      <h2 class="text-2xl font-bold text-slate-900">Phased Rollout &amp; Change Management</h2>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <div class="bg-white border border-slate-200 rounded-xl p-5 shadow-sm relative">
+          <span class="inline-block text-xs font-bold uppercase tracking-wider text-indigo-600 bg-indigo-50 px-2.5 py-1 rounded-full">
+            Phase 1 &rarr;
+          </span>
+          <h3 class="text-base font-bold text-slate-900 mt-3">Audit &amp; Taxonomy</h3>
+          <p class="text-sm text-slate-600 mt-2">
+            Mapped every inbound channel, cleaned legacy duplicate records, and standardized ticket categories and onboarding stages with frontline leads.
+          </p>
+        </div>
+        <div class="bg-white border border-slate-200 rounded-xl p-5 shadow-sm relative">
+          <span class="inline-block text-xs font-bold uppercase tracking-wider text-indigo-600 bg-indigo-50 px-2.5 py-1 rounded-full">
+            Phase 2 &rarr;
+          </span>
+          <h3 class="text-base font-bold text-slate-900 mt-3">Automation &amp; SLAs</h3>
+          <p class="text-sm text-slate-600 mt-2">
+            Deployed required intake forms, rule-based queue routing, escalation timers, and automated onboarding handoff alerts in controlled pilot waves.
+          </p>
+        </div>
+        <div class="bg-white border border-slate-200 rounded-xl p-5 shadow-sm relative">
+          <span class="inline-block text-xs font-bold uppercase tracking-wider text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-full">
+            Phase 3 &check;
+          </span>
+          <h3 class="text-base font-bold text-slate-900 mt-3">Dashboards &amp; Team Adoption</h3>
+          <p class="text-sm text-slate-600 mt-2">
+            Launched real-time account-health views, retired offline spreadsheets, and paired weekly SLA coaching with quick-reference team playbooks.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. TRADE-OFFS, LESSONS LEARNED & FOOTER -->
+    <section class="bg-white border border-slate-200 rounded-xl p-6 md:p-8 shadow-sm space-y-4">
+      <h2 class="text-2xl font-bold text-slate-900">Trade-Offs &amp; Lessons Learned</h2>
+      <ul class="space-y-3 text-slate-700 list-disc pl-5">
+        <li>
+          <strong>Protect VIP touchpoints from over-automation:</strong> Fully automated replies lowered first-response latency but risked frustrating high-value accounts on complex escalations; we added a fast-track bypass rule directly to senior account owners.
+        </li>
+        <li>
+          <strong>Clean data before building rules:</strong> Automating routing on top of messy legacy fields amplified misroutes early on—pausing one sprint to enforce clean taxonomy saved months of manual cleanup later.
+        </li>
+        <li>
+          <strong>Adoption beats feature depth:</strong> Frontline teams reverted to spreadsheets whenever intake forms felt too long; trimming mandatory fields to the minimum needed for routing pushed CRM compliance to 100%.
+        </li>
+      </ul>
+    </section>
+
+    <footer class="border-t border-slate-200 pt-8 flex flex-col md:flex-row md:items-center md:justify-between gap-6">
+      <div class="space-y-1 max-w-xl">
+        <p class="text-base font-bold text-slate-900">Koyel Sarkar</p>
+        <p class="text-sm text-slate-600">
+          Director of Product Management based in Burlington, ON. 12+ years leading SaaS platforms, operations workflows, and process transformation (PMP, Lean Six Sigma Green Belt).
+        </p>
+        <a
+          href="https://www.linkedin.com/in/koyel-s"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-block text-sm font-medium text-indigo-600 hover:underline pt-1"
+        >
+          Connect on LinkedIn &rarr;
+        </a>
+      </div>
+
+      <a
+        href="assets/crm-teardown.pdf"
+        download
+        class="inline-flex items-center justify-center px-5 py-2.5 text-sm font-semibold text-white bg-slate-900 hover:bg-slate-700 rounded-lg shadow-sm transition whitespace-nowrap"
+      >
+        Download PDF Version
+      </a>
+    </footer>
+
+    <!-- 5-Line Interactive Toggle Logic -->
+    <script>
+      function toggleFlow(mode) {
+        const isBefore = mode === 'before';
+        document.getElementById('panel-before').classList.toggle('hidden', !isBefore);
+        document.getElementById('panel-after').classList.toggle('hidden', isBefore);
+        document.getElementById('btn-before').className = isBefore ? 'px-4 py-2 text-sm font-medium rounded-lg bg-slate-900 text-white transition' : 'px-4 py-2 text-sm font-medium rounded-lg bg-white text-slate-700 border border-slate-300 transition';
+        document.getElementById('btn-after').className = !isBefore ? 'px-4 py-2 text-sm font-medium rounded-lg bg-emerald-600 text-white transition' : 'px-4 py-2 text-sm font-medium rounded-lg bg-white text-slate-700 border border-slate-300 transition';
+      }
+    </script>
+
+  </main>
+  </main>
+
+</body>
+</html>
