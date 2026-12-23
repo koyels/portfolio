@@ -54,6 +54,12 @@
           >
             LinkedIn &rarr;
           </a>
+        <button
+  type="button"
+  onclick="toggleTheme()"
+  aria-label="Toggle dark mode"
+  class="px-2.5 py-1.5 text-xs font-semibold rounded-lg border border-slate-300 bg-white text-slate-700 hover:bg-slate-100 transition"
+>
         {% endif %}
       </nav>
     {% else %}
@@ -73,6 +79,14 @@
             LinkedIn &rarr;
           </a>
         </div>
+<button
+  type="button"
+  onclick="toggleTheme()"
+  aria-label="Toggle dark mode"
+  class="px-2.5 py-1.5 text-xs font-semibold rounded-lg border border-slate-300 bg-white text-slate-700 hover:bg-slate-100 transition"
+>
+  &#9680; Theme
+</button>
       </nav>
     {% endif %}
   </header>
