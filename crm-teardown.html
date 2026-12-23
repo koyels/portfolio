@@ -3,12 +3,12 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  
+
   <!-- SEO & Link Preview Tags (LinkedIn / Google) -->
-  <title>CRM Transformation & Churn-Reduction Tear-Down | Koyel Sarkar</title>
+  <title>CRM Transformation &amp; Churn-Reduction Tear-Down | Koyel Sarkar</title>
   <meta name="description" content="Case study on achieving a 90% churn reduction and 110% faster ticket cycle times through standardized onboarding, automated intake, and intelligent routing." />
-  <meta property="og:title" content="CRM Transformation & Churn-Reduction Tear-Down" />
-  <meta property="og:description" content="90% churn reduction & 110% faster cycle times: architecture, rollout, and trade-offs." />
+  <meta property="og:title" content="CRM Transformation &amp; Churn-Reduction Tear-Down" />
+  <meta property="og:description" content="90% churn reduction &amp; 110% faster cycle times: architecture, rollout, and trade-offs." />
   <meta property="og:type" content="article" />
 
   <!-- Tailwind CSS via CDN (No install needed) -->
@@ -16,12 +16,32 @@
 </head>
 <body class="bg-slate-50 text-slate-900 font-sans antialiased">
 
-  <!-- Main Container (Centered & Mobile-Friendly) -->
+  <!-- TOP NAVIGATION (Matches index.html, hidden when printing to PDF) -->
+  <header class="sticky top-0 z-10 bg-white/90 backdrop-blur border-b border-slate-200 print:hidden">
+    <nav class="max-w-4xl mx-auto px-6 py-4 flex items-center justify-between gap-4">
+      <a
+        href="index.html"
+        class="inline-flex items-center gap-1.5 text-sm font-semibold text-slate-700 hover:text-emerald-700 transition"
+      >
+        &larr; Back to Home
+      </a>
+      <span class="hidden sm:inline text-xs font-medium text-slate-500">
+        Case Study &middot; CRM Transformation
+      </span>
+      <a
+        href="assets/crm-teardown.pdf"
+        download
+        class="px-3.5 py-1.5 text-xs font-semibold rounded-lg bg-slate-900 text-white hover:bg-slate-700 transition"
+      >
+        PDF &darr;
+      </a>
+    </nav>
+  </header>
+
   <main class="max-w-4xl mx-auto px-6 py-12 space-y-12">
-<main class="max-w-4xl mx-auto px-6 py-12 space-y-12">
 
     <!-- 1. HERO & KPI BANNER -->
-    <header class="space-y-6">
+    <section class="space-y-6">
       <div class="space-y-3">
         <p class="text-xs font-semibold uppercase tracking-widest text-emerald-700">
           Product Operations &amp; SaaS Case Study
@@ -34,7 +54,7 @@
         </p>
       </div>
 
-      <!-- 3-Column KPI Grid (stacks on mobile, 3 columns on desktop) -->
+      <!-- 3-Column KPI Grid -->
       <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
         <div class="bg-white border border-slate-200 rounded-xl p-5 shadow-sm">
           <p class="text-3xl font-bold text-emerald-600">90%</p>
@@ -52,7 +72,7 @@
           <p class="text-xs text-slate-500 mt-1">Repeatable checklists, role handoffs, and milestone tracking.</p>
         </div>
       </div>
-    </header>
+    </section>
 
     <!-- 2. THE "BEFORE" STATE -->
     <section class="bg-white border border-slate-200 rounded-xl p-6 md:p-8 shadow-sm space-y-4">
@@ -80,7 +100,7 @@
     <section class="space-y-5">
       <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <h2 class="text-2xl font-bold text-slate-900">Workflow Architecture: Before vs. After</h2>
-        <div class="inline-flex gap-2" role="group" aria-label="Toggle workflow state">
+        <div class="inline-flex gap-2 print:hidden" role="group" aria-label="Toggle workflow state">
           <button
             id="btn-before"
             type="button"
@@ -100,9 +120,11 @@
         </div>
       </div>
 
-      <!-- BEFORE PANEL (Shown by default) -->
-      <div id="panel-before" class="bg-rose-50 border border-rose-200 rounded-xl p-6 space-y-5">
-        <!-- Diagram (Built with HTML/Tailwind; swap with <img src="assets/workflow-before.svg"> later if desired) -->
+      <!-- BEFORE PANEL (Shown by default & always shown when printing) -->
+      <div id="panel-before" class="print:block bg-rose-50 border border-rose-200 rounded-xl p-6 space-y-5">
+        <p class="hidden print:block text-xs font-bold uppercase tracking-wider text-rose-700">
+          Before Transformation
+        </p>
         <div class="flex flex-col md:flex-row items-center justify-between gap-3 text-center text-sm">
           <div class="w-full md:flex-1 bg-white border border-rose-200 rounded-lg p-3 shadow-sm">
             <p class="font-semibold text-slate-900">1. Ad-Hoc Intake</p>
@@ -132,9 +154,11 @@
         </ul>
       </div>
 
-      <!-- AFTER PANEL (Hidden until button clicked) -->
-      <div id="panel-after" class="hidden bg-emerald-50 border border-emerald-200 rounded-xl p-6 space-y-5">
-        <!-- Diagram (Built with HTML/Tailwind; swap with <img src="assets/workflow-after.svg"> later if desired) -->
+      <!-- AFTER PANEL (Hidden on screen until clicked, always shown when printing) -->
+      <div id="panel-after" class="hidden print:block bg-emerald-50 border border-emerald-200 rounded-xl p-6 space-y-5">
+        <p class="hidden print:block text-xs font-bold uppercase tracking-wider text-emerald-700">
+          After Transformation
+        </p>
         <div class="flex flex-col md:flex-row items-center justify-between gap-3 text-center text-sm">
           <div class="w-full md:flex-1 bg-white border border-emerald-200 rounded-lg p-3 shadow-sm">
             <p class="font-semibold text-slate-900">1. Structured Intake</p>
@@ -169,7 +193,7 @@
     <section class="space-y-5">
       <h2 class="text-2xl font-bold text-slate-900">Phased Rollout &amp; Change Management</h2>
       <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-        <div class="bg-white border border-slate-200 rounded-xl p-5 shadow-sm relative">
+        <div class="bg-white border border-slate-200 rounded-xl p-5 shadow-sm">
           <span class="inline-block text-xs font-bold uppercase tracking-wider text-indigo-600 bg-indigo-50 px-2.5 py-1 rounded-full">
             Phase 1 &rarr;
           </span>
@@ -178,7 +202,7 @@
             Mapped every inbound channel, cleaned legacy duplicate records, and standardized ticket categories and onboarding stages with frontline leads.
           </p>
         </div>
-        <div class="bg-white border border-slate-200 rounded-xl p-5 shadow-sm relative">
+        <div class="bg-white border border-slate-200 rounded-xl p-5 shadow-sm">
           <span class="inline-block text-xs font-bold uppercase tracking-wider text-indigo-600 bg-indigo-50 px-2.5 py-1 rounded-full">
             Phase 2 &rarr;
           </span>
@@ -187,7 +211,7 @@
             Deployed required intake forms, rule-based queue routing, escalation timers, and automated onboarding handoff alerts in controlled pilot waves.
           </p>
         </div>
-        <div class="bg-white border border-slate-200 rounded-xl p-5 shadow-sm relative">
+        <div class="bg-white border border-slate-200 rounded-xl p-5 shadow-sm">
           <span class="inline-block text-xs font-bold uppercase tracking-wider text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-full">
             Phase 3 &check;
           </span>
@@ -199,7 +223,7 @@
       </div>
     </section>
 
-    <!-- 5. TRADE-OFFS, LESSONS LEARNED & FOOTER -->
+    <!-- 5. TRADE-OFFS & LESSONS LEARNED -->
     <section class="bg-white border border-slate-200 rounded-xl p-6 md:p-8 shadow-sm space-y-4">
       <h2 class="text-2xl font-bold text-slate-900">Trade-Offs &amp; Lessons Learned</h2>
       <ul class="space-y-3 text-slate-700 list-disc pl-5">
@@ -215,44 +239,70 @@
       </ul>
     </section>
 
+    <!-- 6. BACK TO HOME / PORTFOLIO NAVIGATION SECTION -->
+    <section class="bg-slate-900 text-white rounded-xl p-6 md:p-8 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-5 shadow-sm print:hidden">
+      <div class="space-y-1">
+        <p class="text-xs font-semibold uppercase tracking-widest text-emerald-400">
+          Portfolio Navigation
+        </p>
+        <h2 class="text-xl font-bold">
+          Explore more case studies &amp; tear-downs
+        </h2>
+        <p class="text-sm text-slate-300">
+          Return to the homepage to browse upcoming work on applied AI guardrails, OpenAPI ecosystems, and B2B SaaS scaling.
+        </p>
+      </div>
+      <a
+        href="index.html"
+        class="inline-flex items-center justify-center shrink-0 px-5 py-2.5 text-sm font-semibold rounded-lg bg-emerald-500 text-slate-950 hover:bg-emerald-400 transition whitespace-nowrap"
+      >
+        &larr; Back to Home
+      </a>
+    </section>
+
+    <!-- FOOTER -->
     <footer class="border-t border-slate-200 pt-8 flex flex-col md:flex-row md:items-center md:justify-between gap-6">
       <div class="space-y-1 max-w-xl">
         <p class="text-base font-bold text-slate-900">Koyel Sarkar</p>
         <p class="text-sm text-slate-600">
           Director of Product Management based in Burlington, ON. 12+ years leading SaaS platforms, operations workflows, and process transformation (PMP, Lean Six Sigma Green Belt).
         </p>
-        <a
-          href="https://www.linkedin.com/in/koyel-s"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="inline-block text-sm font-medium text-indigo-600 hover:underline pt-1"
-        >
-          Connect on LinkedIn &rarr;
-        </a>
+        <div class="flex flex-wrap items-center gap-4 pt-1 text-sm font-medium">
+          <a href="index.html" class="text-slate-600 hover:text-slate-900 transition">
+            Portfolio Home
+          </a>
+          <a
+            href="https://www.linkedin.com/in/koyel-s"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="text-indigo-600 hover:underline"
+          >
+            Connect on LinkedIn &rarr;
+          </a>
+        </div>
       </div>
 
       <a
         href="assets/crm-teardown.pdf"
         download
-        class="inline-flex items-center justify-center px-5 py-2.5 text-sm font-semibold text-white bg-slate-900 hover:bg-slate-700 rounded-lg shadow-sm transition whitespace-nowrap"
+        class="inline-flex items-center justify-center px-5 py-2.5 text-sm font-semibold text-white bg-slate-900 hover:bg-slate-700 rounded-lg shadow-sm transition whitespace-nowrap print:hidden"
       >
         Download PDF Version
       </a>
     </footer>
 
-    <!-- 5-Line Interactive Toggle Logic -->
-    <script>
-      function toggleFlow(mode) {
-        const isBefore = mode === 'before';
-        document.getElementById('panel-before').classList.toggle('hidden', !isBefore);
-        document.getElementById('panel-after').classList.toggle('hidden', isBefore);
-        document.getElementById('btn-before').className = isBefore ? 'px-4 py-2 text-sm font-medium rounded-lg bg-slate-900 text-white transition' : 'px-4 py-2 text-sm font-medium rounded-lg bg-white text-slate-700 border border-slate-300 transition';
-        document.getElementById('btn-after').className = !isBefore ? 'px-4 py-2 text-sm font-medium rounded-lg bg-emerald-600 text-white transition' : 'px-4 py-2 text-sm font-medium rounded-lg bg-white text-slate-700 border border-slate-300 transition';
-      }
-    </script>
+  </main>
 
-  </main>
-  </main>
+  <!-- 5-Line Interactive Toggle Logic -->
+  <script>
+    function toggleFlow(mode) {
+      const isBefore = mode === 'before';
+      document.getElementById('panel-before').classList.toggle('hidden', !isBefore);
+      document.getElementById('panel-after').classList.toggle('hidden', isBefore);
+      document.getElementById('btn-before').className = isBefore ? 'px-4 py-2 text-sm font-medium rounded-lg bg-slate-900 text-white transition' : 'px-4 py-2 text-sm font-medium rounded-lg bg-white text-slate-700 border border-slate-300 transition';
+      document.getElementById('btn-after').className = !isBefore ? 'px-4 py-2 text-sm font-medium rounded-lg bg-emerald-600 text-white transition' : 'px-4 py-2 text-sm font-medium rounded-lg bg-white text-slate-700 border border-slate-300 transition';
+    }
+  </script>
 
 </body>
 </html>
