@@ -1,1 +1,135 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- Dynamic SEO & Link Preview Tags -->
+  <title>{{ page.title | default: site.title | escape }}</title>
+  <meta name="description" content="{{ page.description | default: site.description | escape }}" />
+  <meta property="og:title" content="{{ page.title | default: site.title | escape }}" />
+  <meta property="og:description" content="{{ page.description | default: site.description | escape }}" />
+  <meta property="og:type" content="{% if page.layout == 'case_study' %}article{% else %}website{% endif %}" />
+
+  <!-- Tailwind CSS via CDN (No local build required) -->
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-slate-50 text-slate-900 font-sans antialiased">
+
+  <!-- SHARED TOP NAVIGATION (Switches automatically for Case Study vs. Homepage) -->
+  <header class="sticky top-0 z-10 bg-white/90 backdrop-blur border-b border-slate-200 print:hidden">
+    {% if page.layout == "case_study" %}
+      <nav class="max-w-4xl mx-auto px-6 py-4 flex items-center justify-between gap-4">
+        <a
+          href="{{ '/' | relative_url }}"
+          class="inline-flex items-center gap-1.5 text-sm font-semibold text-slate-700 hover:text-emerald-700 transition"
+        >
+          &larr; Back to Home
+        </a>
+        <span class="hidden sm:inline text-xs font-medium text-slate-500">
+          Case Study &middot; {{ page.category | default: "Portfolio" }}
+        </span>
+        {% if page.pdf %}
+          <a
+            href="{{ page.pdf | relative_url }}"
+            download
+            class="px-3.5 py-1.5 text-xs font-semibold rounded-lg bg-slate-900 text-white hover:bg-slate-700 transition"
+          >
+            PDF &darr;
+          </a>
+        {% else %}
+          <a
+            href="{{ site.author.linkedin }}"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="px-3.5 py-1.5 text-xs font-semibold rounded-lg bg-slate-900 text-white hover:bg-slate-700 transition"
+          >
+            LinkedIn &rarr;
+          </a>
+        {% endif %}
+      </nav>
+    {% else %}
+      <nav class="max-w-5xl mx-auto px-6 py-4 flex items-center justify-between">
+        <a href="{{ '/' | relative_url }}" class="text-base font-bold tracking-tight text-slate-900">
+          {{ site.author.name }}
+        </a>
+        <div class="flex items-center gap-5 text-sm font-medium text-slate-600">
+          <a href="#case-studies" class="hover:text-slate-900 transition">Case Studies</a>
+          <a href="#about" class="hidden sm:inline hover:text-slate-900 transition">Approach</a>
+          <a
+            href="{{ site.author.linkedin }}"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="px-3.5 py-1.5 rounded-lg bg-slate-900 text-white hover:bg-slate-700 transition"
+          >
+            LinkedIn &rarr;
+          </a>
+        </div>
+      </nav>
+    {% endif %}
+  </header>
+
+  <!-- PAGE CONTENT INJECTED HERE -->
+  {{ content }}
+
+  <!-- SHARED FOOTER -->
+  {% if page.layout == "case_study" %}
+    <footer class="max-w-4xl mx-auto px-6 pb-12">
+      <div class="border-t border-slate-200 pt-8 flex flex-col md:flex-row md:items-center md:justify-between gap-6">
+        <div class="space-y-1 max-w-xl">
+          <p class="text-base font-bold text-slate-900">{{ site.author.name }}</p>
+          <p class="text-sm text-slate-600">
+            Director of Product Management based in {{ site.author.location }}. 12+ years leading SaaS platforms, operations workflows, and process transformation (PMP, Lean Six Sigma Green Belt).
+          </p>
+          <div class="flex flex-wrap items-center gap-4 pt-1 text-sm font-medium">
+            <a href="{{ '/' | relative_url }}" class="text-slate-600 hover:text-slate-900 transition">
+              Portfolio Home
+            </a>
+            <a
+              href="{{ site.author.linkedin }}"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="text-indigo-600 hover:underline"
+            >
+              Connect on LinkedIn &rarr;
+            </a>
+          </div>
+        </div>
+        {% if page.pdf %}
+          <a
+            href="{{ page.pdf | relative_url }}"
+            download
+            class="inline-flex items-center justify-center px-5 py-2.5 text-sm font-semibold text-white bg-slate-900 hover:bg-slate-700 rounded-lg shadow-sm transition whitespace-nowrap print:hidden"
+          >
+            Download PDF Version
+          </a>
+        {% endif %}
+      </div>
+    </footer>
+  {% else %}
+    <footer class="border-t border-slate-200 bg-white mt-8">
+      <div class="max-w-5xl mx-auto px-6 py-8 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+        <div class="space-y-1">
+          <p class="text-sm font-bold text-slate-900">{{ site.author.name }}</p>
+          <p class="text-xs text-slate-500">{{ site.author.location }} &middot; Open to Director / Principal PM &amp; Fractional Advisory</p>
+        </div>
+        <div class="flex items-center gap-4 text-sm font-medium">
+          {% if site.author.email %}
+            <a href="mailto:{{ site.author.email }}" class="text-slate-600 hover:text-slate-900 transition">Email</a>
+          {% endif %}
+          <a
+            href="{{ site.author.linkedin }}"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="text-indigo-600 hover:underline"
+          >
+            LinkedIn &rarr;
+          </a>
+        </div>
+      </div>
+    </footer>
+  {% endif %}
+
+</body>
+</html>
