@@ -3,6 +3,10 @@ description: Product Management portfolio featuring NDA-safe case studies on CRM
 baseurl: "/portfolio" # Change to "/repo-name" if NOT using username.github.io
 url: "https://koyels.github.io"     # Optional: "https://yourusername.github.io"
 
+plugins:
+  - jekyll-seo-tag
+  - jekyll-sitemap
+
 author:
   name: Koyel Sarkar
   location: Burlington, ON
